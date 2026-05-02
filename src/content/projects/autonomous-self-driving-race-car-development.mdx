@@ -1,0 +1,60 @@
+﻿---
+slug: autonomous-self-driving-race-car-development
+title: Autonomous Self-Driving Race Car Development
+date: 2024-12-15
+dateLabel: Aug 2024 - Dec 2024
+summary: Built a Raspberry Pi-based autonomy stack with path planning, PID control, and real-time telemetry for a self-driving race car that exceeded target speed and accuracy goals.
+tags:
+  - Python
+  - Raspberry Pi
+  - MQTT
+  - UDP
+  - Controls
+---
+
+<Callout tone="accent">
+  This project is a strong example of the kind of work I enjoy most: embedded software,
+  hardware integration, controls, and enough systems thinking to make multiple moving
+  parts feel reliable together.
+</Callout>
+
+<ProjectSection title="Overview">
+  <p>
+    For Senior Design I, I helped build an autonomous race car that could drive a course
+    using a Python-based autonomy stack running on Raspberry Pi hardware. The project
+    combined software architecture, controls, communications, and physical integration in
+    a way that felt much closer to a real robotic system than a toy demo.
+  </p>
+  <p>
+    The finished car sustained speeds of roughly 8 to 10 MPH and hit target points within
+    about six inches while using an OptiTrack IR system for localization.
+  </p>
+</ProjectSection>
+
+<ProjectSection title="What I built">
+  <ul>
+    <li>Implemented PID and pure pursuit control logic for steering and path following.</li>
+    <li>Used multiprocessing and spline-based path generation to keep planning responsive.</li>
+    <li>Sent commands over UDP to a Raspberry Pi Pico motor controller.</li>
+    <li>Streamed telemetry over MQTT for downstream monitoring and analysis.</li>
+    <li>Integrated Raspberry Pi 5 hardware with PWM controller boards and prototyping electronics.</li>
+  </ul>
+</ProjectSection>
+
+<ProjectSection title="Why it mattered">
+  <p>
+    This project pushed on the boundary between clean software and messy reality. Timing,
+    messaging, control tuning, and hardware assumptions all mattered. It reinforced how
+    valuable it is to keep interfaces simple between subsystems when the overall system is
+    already physically complex.
+  </p>
+</ProjectSection>
+
+<ProjectSection title="Media slots you can expand later" subtitle="This page is ready for photos, diagrams, or PDFs whenever you have them.">
+  <p>
+    When you are ready to add race car images, a tuning report, or competition screenshots,
+    you can drop them into the project asset folder and add an <code>{'<ImageCarousel />'}</code>,
+    <code>{'<MediaGallery />'}</code>, or <code>{'<PdfEmbed />'}</code> block here without changing the overall page layout.
+  </p>
+</ProjectSection>
+

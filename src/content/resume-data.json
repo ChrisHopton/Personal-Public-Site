@@ -1,0 +1,125 @@
+﻿{
+  "name": "Mathew (Chris) Hopton, EIT",
+  "shortName": "Chris Hopton",
+  "headline": "Electrical & Computer Engineer",
+  "summary": "Software engineer with experience in hardware-integrated test automation and software development using Python, C, and C#. Built systems that integrate real hardware, communication protocols, and data pipelines. Always looking for something to learn.",
+  "contact": {
+    "phone": "+1 (918)-841-7196",
+    "email": "chris.hopton03@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/chris-hopton",
+    "linkedinLabel": "linkedin.com/in/chris-hopton",
+    "locations": ["Oklahoma City, OK", "Tulsa, OK 74012"]
+  },
+  "skills": [
+    {
+      "label": "Languages",
+      "items": ["Python", "C", "C#", "Java", "SQL", "Linux/Unix"]
+    },
+    {
+      "label": "Frameworks & Technologies",
+      "items": [".NET", "React", "REST/JSON APIs", "Git", "GitHub", "Docker"]
+    },
+    {
+      "label": "Tools & Platforms",
+      "items": ["Azure DevOps", "Visual Studio", "SQL Server", "Snowflake", "MySQL", "STM32CubeIDE"]
+    },
+    {
+      "label": "Embedded & Protocols",
+      "items": ["BLE", "UDP", "MQTT", "SCPI"]
+    },
+    {
+      "label": "Hardware & Lab",
+      "items": ["Oscilloscopes", "Signal Generators", "Power Supplies", "Logic Analyzers", "VNA/Network Analyzer", "Soldering"]
+    },
+    {
+      "label": "Design & Simulation",
+      "items": ["Altium", "Keysight ADS", "MATLAB", "Simscape/Simulink"]
+    }
+  ],
+  "education": [
+    {
+      "school": "Georgia Institute of Technology",
+      "degree": "Master of Science in Electrical and Computer Engineering",
+      "dateLabel": "Expected 2029"
+    },
+    {
+      "school": "The University of Tulsa",
+      "degree": "Bachelor of Science in Electrical and Computer Engineering",
+      "secondaryDegree": "Minor in Computer Science",
+      "dateLabel": "Completed"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Engineer In Training (EIT) in Computer & Electrical Engineering",
+      "dateLabel": "August 2024"
+    },
+    {
+      "title": "Keysight RF & Microwave Industry-Ready Student",
+      "dateLabel": "December 2024"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Automation and SCADA Engineer",
+      "company": "Devon Energy",
+      "location": "OKC, OK",
+      "period": "January 2026 - Present",
+      "bullets": [
+        "Assist with development and programming of PLCs and HMIs in Studio 5000 and RSLogix for new installs and instrumentation.",
+        "Use Cygnet, PI, and XSPOC to integrate downstream field data into internal applications."
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Devon Energy",
+      "location": "OKC, OK",
+      "period": "June 2025 - January 2026",
+      "bullets": [
+        "Developed and refactored business software supporting subsurface technology using C#, Azure DevOps, and Snowflake.",
+        "Integrated JSON-based REST APIs and focused on unit tests plus refactoring to improve reliability and maintainability."
+      ]
+    },
+    {
+      "title": "Electrical Test Engineer Intern",
+      "company": "Ducommun Inc.",
+      "location": "Tulsa, OK",
+      "period": "March 2025 - May 2025",
+      "bullets": [
+        "Automated PCB-level functional test benches by integrating SCPI instrument control with Python, reducing test time to under seven minutes.",
+        "Improved test result formatting and readability for production staff and end users."
+      ]
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Devon Energy",
+      "location": "OKC, OK",
+      "period": "May 2024 - August 2024",
+      "bullets": [
+        "Contributed to front-end and back-end development for Devon's Decision Support Center and Engineering Toolkit.",
+        "Built a Dockerized SQL Server environment and automated database refresh pipelines, cutting refresh time from about an hour to minutes."
+      ]
+    },
+    {
+      "title": "NCFI Embedded Security Intern",
+      "company": "University of Tulsa",
+      "location": "Tulsa, OK",
+      "period": "November 2023 - May 2024",
+      "bullets": [
+        "Conducted hardware security research around TPM data integrity and vulnerabilities using logic analyzers and embedded platforms.",
+        "Briefed the Director of Secret Service on observed TPM security issues."
+      ]
+    },
+    {
+      "title": "MES Software Engineer Intern",
+      "company": "Enovation Controls",
+      "location": "Tulsa, OK",
+      "period": "June 2023 - August 2023",
+      "bullets": [
+        "Helped transition a critical manufacturing application from legacy C# to a React front-end with an ASP.NET back-end and REST APIs.",
+        "Interviewed manufacturing line workers to turn direct user research into user stories and shipped fixes for productivity-critical tools."
+      ]
+    }
+  ]
+}
+

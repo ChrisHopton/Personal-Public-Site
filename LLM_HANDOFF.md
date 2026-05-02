@@ -1,0 +1,160 @@
+﻿# Personal Public Site - LLM Handoff
+
+## Purpose
+This repo contains a personal portfolio site for Chris Hopton.
+It is a React + Vite + TypeScript site with MDX-backed project pages.
+The site is designed to stay easy to extend by editing content files rather than rewriting layout code.
+
+## Tech Stack
+- React 19
+- Vite 8
+- TypeScript
+- React Router
+- MDX via `@mdx-js/rollup` and `@mdx-js/react`
+- `pdf-lib` for generating a resume PDF from structured resume data
+
+## Main Routes
+- `/` home/about page
+- `/projects` projects listing page
+- `/projects/:slug` project detail page
+- `/resume` embedded resume PDF plus HTML snapshot
+- `/contact` static contact info page
+
+## Project Structure
+```text
+Personal-Public-Site/
+  src/
+    App.tsx                    app routes
+    main.tsx                   React entrypoint
+    styles.css                 global styles and page-specific spacing/typography
+    components/
+      Layout.tsx               shell, header, footer, nav
+      PageIntro.tsx            reusable page intro block
+      ProjectCard.tsx          project summary card
+      ResumeSnapshot.tsx       HTML resume summary blocks
+      ScrollToTop.tsx          scroll reset on route change
+      mdx-components.tsx       reusable MDX components for project pages
+    content/
+      site.ts                  home page copy, hero highlights, resume PDF path
+      resume-data.json         structured resume/contact/skills/education/experience data
+      projects/
+        *.mdx                  one MDX file per project
+    lib/
+      projects.tsx             loads all project MDX files with `import.meta.glob`
+    pages/
+      HomePage.tsx
+      ProjectsPage.tsx
+      ProjectDetailPage.tsx
+      ResumePage.tsx
+      ContactPage.tsx
+      NotFoundPage.tsx
+    types/
+      project.ts               project metadata types
+      resume.ts                resume data types
+  public/
+    assets/
+      projects/                place project images and PDFs here
+      resume/
+        mathew-chris-hopton-resume.pdf
+  scripts/
+    generate-resume-pdf.mjs    builds the PDF resume from `resume-data.json`
+  vite.config.ts               Vite + MDX config
+  package.json                 scripts and dependencies
+```
+
+## How Content Flows
+### Resume data
+`src/content/resume-data.json` is the single source of truth for resume, contact, skills, education, and experience.
+It feeds:
+- the home page summary sections
+- the contact page
+- the HTML resume snapshot
+- the generated PDF resume through `scripts/generate-resume-pdf.mjs`
+
+If resume content changes, update the JSON and then run:
+```powershell
+npm.cmd run generate:resume-pdf
+```
+
+### Project data
+Each project lives in `src/content/projects/<slug>.mdx`.
+Each MDX file contains frontmatter like:
+- `slug`
+- `title`
+- `date`
+- `dateLabel`
+- `summary`
+- `tags`
+
+`src/lib/projects.tsx` eagerly loads all MDX files, converts them into project entries, sorts them newest-first, and exposes:
+- `allProjects`
+- `featuredProjects`
+- `getProjectBySlug()`
+
+The home page currently features the newest two projects automatically via `featuredProjects = allProjects.slice(0, 2)`.
+
+### MDX capabilities
+`src/components/mdx-components.tsx` provides shared components usable inside project MDX:
+- `ProjectSection`
+- `Callout`
+- `PdfEmbed`
+- `MediaGallery`
+- `ImageCarousel`
+
+Project assets should be placed under `public/assets/projects/<project-slug>/` and then referenced from the MDX.
+
+## Styling Notes
+- Global styling lives in `src/styles.css`.
+- The home page has extra spacing and typography tuning through selectors such as:
+  - `.home-page`
+  - `.hero-panel`
+  - `.home-about-panel`
+  - `.home-featured-section`
+- Recent work included tightening spacing in the home page hero/about sections.
+If text spacing looks wrong, check for a mix of grid gaps and default paragraph margins before changing container padding.
+
+## Important Files To Edit First
+- General home page copy: `src/content/site.ts`
+- Resume/contact/skills/experience: `src/content/resume-data.json`
+- Project list/detail content: `src/content/projects/*.mdx`
+- Global site styling: `src/styles.css`
+- Shared MDX rendering behavior: `src/components/mdx-components.tsx`
+
+## Commands
+Use `npm.cmd` in PowerShell on this machine.
+
+Install deps:
+```powershell
+npm.cmd install
+```
+
+Run dev server:
+```powershell
+npm.cmd run dev
+```
+
+Build production bundle:
+```powershell
+npm.cmd run build
+```
+
+Generate resume PDF:
+```powershell
+npm.cmd run generate:resume-pdf
+```
+
+## Hosting Notes
+This is built as a client-routed SPA.
+Production output is in `dist/`.
+When hosting on the Raspberry Pi, serve `dist/` and add a fallback rule so deep links like `/projects/<slug>` resolve to `index.html`.
+
+## Known Context
+- The repo was initially empty except for a README and was scaffolded manually.
+- `npm.ps1` is blocked by PowerShell execution policy on this machine, so `npm.cmd` is the reliable command form.
+- There are `tsconfig.*.tsbuildinfo` artifacts generated by builds; they are ignored by `.gitignore`.
+
+## Suggested Workflow For Future Changes
+1. Update content in `site.ts`, `resume-data.json`, or project MDX files.
+2. If resume data changed, regenerate the PDF.
+3. Run `npm.cmd run build`.
+4. If a visual issue is on the home page, inspect `src/styles.css` home-specific selectors first.
