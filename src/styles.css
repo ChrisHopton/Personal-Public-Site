@@ -43,6 +43,23 @@ a {
   text-decoration: none;
 }
 
+.project-link {
+  color: var(--accent-strong);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 0.16em;
+  text-underline-offset: 0.18em;
+  transition: color 180ms ease, background 180ms ease, text-decoration-color 180ms ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--text);
+  background: rgba(214, 137, 52, 0.16);
+  text-decoration-color: var(--accent);
+}
+
 img {
   display: block;
   max-width: 100%;

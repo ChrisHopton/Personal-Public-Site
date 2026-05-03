@@ -1,60 +1,96 @@
-﻿---
+---
 slug: autonomous-self-driving-race-car-development
-title: Autonomous Self-Driving Race Car Development
+title: Autonomous Race Car Navigation with OptiTrack
 date: 2024-12-15
 dateLabel: Aug 2024 - Dec 2024
-summary: Built a Raspberry Pi-based autonomy stack with path planning, PID control, and real-time telemetry for a self-driving race car that exceeded target speed and accuracy goals.
+summary: Developed an OptiTrack-guided autonomous race car for Senior Design I, combining Raspberry Pi controls, cubic spline path planning, PID and Pure Pursuit steering, and validated indoor navigation performance.
 tags:
   - Python
   - Raspberry Pi
-  - MQTT
-  - UDP
+  - OptiTrack
   - Controls
+  - Robotics
+  - CAD
 ---
 
 <Callout tone="accent">
-  This project is a strong example of the kind of work I enjoy most: embedded software,
-  hardware integration, controls, and enough systems thinking to make multiple moving
-  parts feel reliable together.
+  This Senior Design I project brought together the parts of engineering I enjoy most:
+  embedded software, controls, mechanical iteration, hardware integration, and the kind
+  of real-world debugging that only shows up once the system starts moving.
 </Callout>
 
 <ProjectSection title="Overview">
   <p>
-    For Senior Design I, I helped build an autonomous race car that could drive a course
-    using a Python-based autonomy stack running on Raspberry Pi hardware. The project
-    combined software architecture, controls, communications, and physical integration in
-    a way that felt much closer to a real robotic system than a toy demo.
+    I worked on a small autonomous race car designed to navigate indoor courses using
+    real-time position data from an OptiTrack infrared tracking system. The project goal
+    was to build a reliable platform that could follow predefined paths, adapt around
+    obstacles, maintain low-latency wireless communication, and run long enough for
+    extended testing sessions.
   </p>
   <p>
-    The finished car sustained speeds of roughly 8 to 10 MPH and hit target points within
-    about six inches while using an OptiTrack IR system for localization.
+    The final design combined a Raspberry Pi-based control stack, OptiTrack marker
+    localization, motor control electronics, custom 3D-printed structural parts, and
+    software for path generation, steering control, obstacle prediction, and replanning.
   </p>
+</ProjectSection>
+
+<ProjectSection title="System goals">
+  <ul>
+    <li>Use the OptiTrack IR system for precise indoor localization and real-time feedback.</li>
+    <li>Follow predefined paths while dynamically adapting to obstacle positions.</li>
+    <li>Maintain wireless communication with minimal latency and no expected data loss.</li>
+    <li>Reach a target speed of at least 5 MPH while staying within the required path accuracy.</li>
+    <li>Operate continuously for at least one hour without interruption.</li>
+    <li>Keep the hardware modular enough for future sensors, cameras, or autonomy upgrades.</li>
+  </ul>
 </ProjectSection>
 
 <ProjectSection title="What I built">
   <ul>
-    <li>Implemented PID and pure pursuit control logic for steering and path following.</li>
-    <li>Used multiprocessing and spline-based path generation to keep planning responsive.</li>
-    <li>Sent commands over UDP to a Raspberry Pi Pico motor controller.</li>
-    <li>Streamed telemetry over MQTT for downstream monitoring and analysis.</li>
-    <li>Integrated Raspberry Pi 5 hardware with PWM controller boards and prototyping electronics.</li>
+    <li>Helped implement the Python autonomy stack around real-time OptiTrack position feedback.</li>
+    <li>Used cubic spline path generation to create smoother paths than linear waypoint segments.</li>
+    <li>Combined Pure Pursuit steering with PID control to smooth heading corrections and reduce oscillation.</li>
+    <li>Worked through look-ahead tuning tradeoffs between overcorrection and missed target points.</li>
+    <li>Supported obstacle avoidance using Kalman-filter position prediction and path replanning.</li>
+    <li>Integrated Raspberry Pi hardware, motor control electronics, power distribution, and centralized wiring.</li>
+    <li>Contributed to the mechanical iteration process with Fusion 360-modeled mounts, plates, and bumper components.</li>
   </ul>
 </ProjectSection>
 
-<ProjectSection title="Why it mattered">
+<ProjectSection title="Validation results">
   <p>
-    This project pushed on the boundary between clean software and messy reality. Timing,
-    messaging, control tuning, and hardware assumptions all mattered. It reinforced how
-    valuable it is to keep interfaces simple between subsystems when the overall system is
-    already physically complex.
+    The final report measured the car's average speed at <strong>6.99 MPH</strong>,
+    exceeding the 5 MPH design requirement. Power analysis estimated a loaded runtime of
+    about <strong>1.63 hours</strong>, and endurance testing confirmed the car met the
+    one-hour continuous-operation requirement.
+  </p>
+  <p>
+    System testing validated the core hardware-software integration: the vehicle could
+    process OptiTrack feedback, follow generated paths, respond to positional errors, and
+    support obstacle-aware replanning within the indoor test environment.
   </p>
 </ProjectSection>
 
-<ProjectSection title="Media slots you can expand later" subtitle="This page is ready for photos, diagrams, or PDFs whenever you have them.">
+<ProjectSection title="Hard problems">
   <p>
-    When you are ready to add race car images, a tuning report, or competition screenshots,
-    you can drop them into the project asset folder and add an <code>{'<ImageCarousel />'}</code>,
-    <code>{'<MediaGallery />'}</code>, or <code>{'<PdfEmbed />'}</code> block here without changing the overall page layout.
+    The most useful lessons came from the parts that were not clean on the first try.
+    Early 3D-printed parts needed reinforcement after testing exposed durability issues.
+    Communication latency between OptiTrack and the Raspberry Pi affected responsiveness,
+    so the team refined packet handling and prioritized critical data. PID tuning also
+    required simulation and real-world iteration because small look-ahead values caused
+    oscillation, while large values caused the car to turn too early and miss target points.
+  </p>
+  <p>
+    Those constraints made the project feel like a true embedded robotics system: every
+    software choice had timing consequences, every mechanical decision affected tracking
+    stability, and every test run fed back into the next hardware or control update.
   </p>
 </ProjectSection>
 
+<ProjectSection title="Final design report" subtitle="The full Senior Design I report is embedded below for the complete requirements, modeling, software, testing, and future work details.">
+  <PdfEmbed
+    src="/assets/projects/autonomous-self-driving-race-car-development/final-design-report.pdf"
+    title="Final Design Report - Small Autonomous Car Navigation with OptiTrack System"
+    minHeight={720}
+  />
+</ProjectSection>

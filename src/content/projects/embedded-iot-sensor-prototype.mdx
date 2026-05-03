@@ -1,39 +1,95 @@
-﻿---
+---
 slug: embedded-iot-sensor-prototype
 title: Embedded IoT Sensor Prototype
 date: 2024-05-20
 dateLabel: Apr 2024 - May 2024
-summary: Connected an embedded Nucleo device to a web app over Bluetooth, streamed sensor data in real time, and added API-backed interactions for richer responses.
+summary: Built a Bluetooth-connected Nucleo-F746ZG prototype that linked embedded hardware to a React web app for chat-style messaging, AI API responses, and real-time motion-data visualization.
 tags:
   - C
   - React
   - Node.js
   - Bluetooth
   - Embedded
+  - IoT
 ---
+
+<Callout tone="accent">
+  This project started as a Bluetooth communication exercise and turned into a practical
+  embedded-to-web prototype: a Nucleo board, a Bluetooth module, local hardware inputs,
+  and a web app all passing useful data back and forth.
+</Callout>
 
 <ProjectSection title="Overview">
   <p>
-    This prototype linked a Nucleo board to a web application using an HC-10 Bluetooth
-    module. The project combined embedded C development, browser-based UI work, and
-    live data exchange between the two environments.
+    For the <em>Final Project: Bluetooth Communication</em>, I worked with Tyme Hopkins
+    and Abraham Oviedo to connect a Nucleo-F746ZG microcontroller to a custom web app
+    over an HC-10 Bluetooth module. The original idea was board-to-board Bluetooth
+    communication, but the final design shifted into a stronger interactive system: one
+    embedded device communicating with an online interface.
+  </p>
+  <p>
+    The finished prototype could send keypad messages and motion data from the embedded
+    hardware to the web app, then use the app to visualize data, route AI-generated
+    responses, and send information back toward the Bluetooth-connected workflow.
   </p>
 </ProjectSection>
 
-<ProjectSection title="Key capabilities">
+<ProjectSection title="Hardware and embedded setup">
   <ul>
-    <li>Configured the Nucleo board with an accelerometer, keypad, and display.</li>
-    <li>Streamed accelerometer readings over Bluetooth for real-time interaction.</li>
-    <li>Built a React and Node.js web app to process data and drive visualizations.</li>
-    <li>Integrated external LLM APIs to generate dynamic responses routed back toward the device workflow.</li>
+    <li>Used a Nucleo-F746ZG microcontroller as the main embedded platform.</li>
+    <li>Integrated an HC-10 Bluetooth module and used its state pin to detect connection status.</li>
+    <li>Connected a 4x4 keypad for local message input and an LCD display for device-side feedback.</li>
+    <li>Used an MPU-6050 accelerometer to stream position and motion data to the app.</li>
+    <li>Configured GPIO and peripheral behavior through STM32CubeIDE and the project IOC setup.</li>
   </ul>
 </ProjectSection>
 
-<ProjectSection title="What made it interesting">
+<ProjectSection title="Web app behavior">
   <p>
-    The project mixed constrained-device thinking with web-app flexibility. It was a good
-    reminder that the most interesting interfaces often live between systems, not entirely
-    inside one stack.
+    The web app acted as the bridge between the Bluetooth-connected Nucleo and a richer
+    browser interface. It separated incoming Bluetooth messages into two paths: chat
+    messages and numeric motion data. Chat messages were forwarded through backend API
+    logic, with the app supporting both Google and OpenAI model modes while preserving
+    conversation history across the toggle.
+  </p>
+  <p>
+    When the app received data in the expected three-value array format, it parsed the
+    stream as gyroscope or accelerometer data and sent it into a React visualization flow.
+    The visualization updated in real time, connecting new 3D points as fresh data arrived
+    instead of rerendering continuously without input.
   </p>
 </ProjectSection>
 
+<ProjectSection title="Testing and constraints">
+  <ul>
+    <li>Tested each hardware component independently: Bluetooth connection, accelerometer data accuracy, keypad input, and LCD output.</li>
+    <li>Used echo-style web app tests first, then layered in parsing, API calls, response routing, and visualization.</li>
+    <li>Handled long outgoing strings by splitting messages when they exceeded the microcontroller buffer size.</li>
+    <li>Kept received message buffers larger than the LCD display capacity to avoid visible overflow issues.</li>
+    <li>Added at least a 50 ms delay for real-time motion-data transmission after faster sends caused dropped, stale, or corrupted Bluetooth data.</li>
+  </ul>
+</ProjectSection>
+
+<ProjectSection title="Lessons learned">
+  <p>
+    The biggest project lesson was that embedded communication work is often shaped by
+    imperfect hardware documentation. The Bluetooth modules did not come with reliable
+    datasheets, so the team had to piece together behavior from community notes and
+    hands-on testing. That research-heavy debugging directly influenced the pivot from
+    two Nucleo boards communicating with each other to a more capable microcontroller-to-web-app
+    system.
+  </p>
+  <p>
+    The final result was a better reminder of why interfaces between systems matter:
+    firmware buffer sizes, Bluetooth timing, backend API behavior, and React rendering
+    all had to cooperate for the prototype to feel responsive.
+  </p>
+</ProjectSection>
+
+<ProjectSection title="Final project report" subtitle="The full Bluetooth communication report is embedded below with the hardware setup, software design, testing notes, and lessons learned.">
+  <PdfEmbed
+    src="/assets/projects/embedded-iot-sensor-prototype/bluetooth-communication-final-project.pdf"
+    title="Bluetooth Communication Final Project"
+    minHeight={720}
+  />
+</ProjectSection>
